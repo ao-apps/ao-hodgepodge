@@ -29,7 +29,7 @@ import static org.junit.Assert.assertThrows;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.LongAdder;
 import java.util.function.LongSupplier;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -146,8 +146,8 @@ public class IpReputationTest {
 
   @Test
   public void testRepeatedFailuresThenAllowedOneHourLater() {
-    AtomicLong testTime = new AtomicLong();
-    IpReputation ir = createIpReputation(() -> testTime.get());
+    LongAdder testTime = new LongAdder();
+    IpReputation ir = createIpReputation(() -> testTime.longValue());
     int numAllowed = 10;
     IpReputation.Connection[] conns = new IpReputation.Connection[numAllowed];
     for (int i = 0; i < numAllowed; i++) {
@@ -160,15 +160,15 @@ public class IpReputationTest {
     assertEquals("Next one rejected, which adds one to badScore",
         IpReputation.Connection.AcceptResult.REJECT, ir.init(TEST_IP_1).accept());
 
-    testTime.addAndGet(TimeUnit.HOURS.toMillis(1));
+    testTime.add(TimeUnit.HOURS.toMillis(1));
     assertEquals("After an hour, next one still rejected, which adds one more to badScore",
         IpReputation.Connection.AcceptResult.REJECT, ir.init(TEST_IP_1).accept());
 
-    testTime.addAndGet(TimeUnit.HOURS.toMillis(2) - 1);
+    testTime.add(TimeUnit.HOURS.toMillis(2) - 1);
     assertEquals("After just under two more hours, next one rejected, which adds one more to badScore",
         IpReputation.Connection.AcceptResult.REJECT, ir.init(TEST_IP_1).accept());
 
-    testTime.addAndGet(TimeUnit.HOURS.toMillis(1) + 1);
+    testTime.add(TimeUnit.HOURS.toMillis(1) + 1);
     assertEquals("After just over one more hour, next one accepted",
         IpReputation.Connection.AcceptResult.ACCEPT, ir.init(TEST_IP_1).accept());
   }
