@@ -70,8 +70,10 @@ import java.io.OutputStream;
  *
  * @version $Revision: 1.2 $
  * @author  Santeri Paavolainen &lt;santtu@cs.hut.fi&gt;
+ *
+ * @deprecated  Please use {@link MessageDigest}.
  */
-
+@Deprecated
 public class MD5OutputStream extends FilterOutputStream {
 
   /**

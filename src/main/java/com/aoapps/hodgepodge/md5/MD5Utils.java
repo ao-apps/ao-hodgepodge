@@ -1,6 +1,6 @@
 /*
  * ao-hodgepodge - Reusable Java library of general tools with minimal external dependencies.
- * Copyright (C) 2013, 2016, 2019, 2021, 2022  AO Industries, Inc.
+ * Copyright (C) 2013, 2016, 2019, 2021, 2022, 2026  AO Industries, Inc.
  *     support@aoindustries.com
  *     7262 Bull Pen Cir
  *     Mobile, AL 36695
@@ -33,7 +33,10 @@ import java.io.InputStream;
  * Utilities that help when working with MD5 hashes.
  *
  * @author  AO Industries, Inc.
+ *
+ * @deprecated  Please use {@link MessageDigest}.
  */
+@Deprecated
 public final class MD5Utils {
 
   /** Make no instances. */

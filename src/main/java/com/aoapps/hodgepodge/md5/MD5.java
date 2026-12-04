@@ -53,13 +53,17 @@
 package com.aoapps.hodgepodge.md5;
 
 import com.aoapps.lang.Strings;
+import java.security.MessageDigest;
 
 /**
  * Implementation of RSA's MD5 hash generator.
  *
  * @version $Revision: 1.2 $
  * @author  Santeri Paavolainen &lt;sjpaavol@cc.helsinki.fi&gt;
+ *
+ * @deprecated  Please use {@link MessageDigest}.
  */
+@Deprecated
 public class MD5 {
 
   /**
