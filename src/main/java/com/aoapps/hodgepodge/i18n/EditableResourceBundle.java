@@ -1,6 +1,6 @@
 /*
  * ao-hodgepodge - Reusable Java library of general tools with minimal external dependencies.
- * Copyright (C) 2009, 2010, 2011, 2013, 2015, 2016, 2018, 2019, 2020, 2021, 2022, 2024  AO Industries, Inc.
+ * Copyright (C) 2009, 2010, 2011, 2013, 2015, 2016, 2018, 2019, 2020, 2021, 2022, 2024, 2026  AO Industries, Inc.
  *     support@aoindustries.com
  *     7262 Bull Pen Cir
  *     Mobile, AL 36695
@@ -23,6 +23,8 @@
 
 package com.aoapps.hodgepodge.i18n;
 
+import com.aoapps.lang.concurrent.TaskWrappers;
+import com.aoapps.lang.concurrent.ThreadLocalTaskWrapper;
 import com.aoapps.lang.i18n.LocaleComparator;
 import com.aoapps.lang.io.ContentType;
 import com.aoapps.lang.io.Encoder;
@@ -75,7 +77,7 @@ public abstract class EditableResourceBundle extends ModifiablePropertiesResourc
   public static final String EMPTY_DISPLAY = "[BLANK]";
 
   /**
-   * Settings for the current thread.  This object is {@linkplain I18nThreadLocalRunnable copied during invocation of subtasks}
+   * Settings for the current thread.  This object is {@linkplain ThreadLocalTaskWrapper copied during invocation of subtasks}
    * and therefore has a thread-safe implementation.
    */
   public static class ThreadSettings {
@@ -227,7 +229,7 @@ public abstract class EditableResourceBundle extends ModifiablePropertiesResourc
   /**
    * The settings for the current thread.
    *
-   * @see  I18nThreadLocalRunnable
+   * <p>TODO: Make private once {@link I18nThreadLocalRunnable} is removed.</p>
    */
   static final ThreadLocal<ThreadSettings> currentThreadSettings = ThreadLocal.withInitial(ThreadSettings::new);
 
@@ -1565,5 +1567,9 @@ public abstract class EditableResourceBundle extends ModifiablePropertiesResourc
         }
       }
     }
+  }
+
+  static {
+    TaskWrappers.register(new ThreadLocalTaskWrapper(currentThreadSettings));
   }
 }

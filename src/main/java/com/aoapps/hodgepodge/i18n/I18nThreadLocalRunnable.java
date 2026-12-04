@@ -1,6 +1,6 @@
 /*
  * ao-hodgepodge - Reusable Java library of general tools with minimal external dependencies.
- * Copyright (C) 2016, 2021, 2022  AO Industries, Inc.
+ * Copyright (C) 2016, 2021, 2022, 2026  AO Industries, Inc.
  *     support@aoindustries.com
  *     7262 Bull Pen Cir
  *     Mobile, AL 36695
@@ -23,6 +23,7 @@
 
 package com.aoapps.hodgepodge.i18n;
 
+import com.aoapps.lang.concurrent.ThreadLocalTaskWrapper;
 import com.aoapps.lang.concurrent.ThreadLocalsRunnable;
 import com.aoapps.lang.i18n.ThreadLocale;
 import com.aoapps.lang.i18n.impl.ThreadLocaleImpl;
@@ -32,16 +33,19 @@ import com.aoapps.lang.i18n.impl.ThreadLocaleImpl;
  *
  * @see  ThreadLocale
  * @see  BundleLookupThreadContext
+ *
+ * @deprecated  internationalization context is now automatically maintained via {@link ThreadLocalTaskWrapper}
  */
+@Deprecated(forRemoval = true) // TODO: Remove once a new version of ao-concurrent is released
 public class I18nThreadLocalRunnable extends ThreadLocalsRunnable {
 
   /**
    * The set of thread locals that are copied to maintain internationalization context.
    */
   static final ThreadLocal<?>[] i18nThreadLocals = {
-      ThreadLocaleImpl.locale,
-      BundleLookupThreadContext.threadContext,
-      EditableResourceBundle.currentThreadSettings
+      ThreadLocaleImpl.locale, // TODO: Move to ThreadLocale and make private once this class is removed
+      BundleLookupThreadContext.threadContext, // TODO: Make private once this class is removed
+      EditableResourceBundle.currentThreadSettings // TODO: Make private once this class is removed
   };
 
   public I18nThreadLocalRunnable(Runnable task) {

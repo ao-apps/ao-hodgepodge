@@ -1,6 +1,6 @@
 /*
  * ao-hodgepodge - Reusable Java library of general tools with minimal external dependencies.
- * Copyright (C) 2016, 2021, 2022  AO Industries, Inc.
+ * Copyright (C) 2016, 2021, 2022, 2026  AO Industries, Inc.
  *     support@aoindustries.com
  *     7262 Bull Pen Cir
  *     Mobile, AL 36695
@@ -23,6 +23,7 @@
 
 package com.aoapps.hodgepodge.i18n;
 
+import com.aoapps.lang.concurrent.ThreadLocalTaskWrapper;
 import com.aoapps.lang.concurrent.ThreadLocalsCallable;
 import com.aoapps.lang.i18n.ThreadLocale;
 import java.util.concurrent.Callable;
@@ -32,9 +33,13 @@ import java.util.concurrent.Callable;
  *
  * @see  ThreadLocale
  * @see  BundleLookupThreadContext
+ *
+ * @deprecated  internationalization context is now automatically maintained via {@link ThreadLocalTaskWrapper}
  */
+@Deprecated(forRemoval = true) // TODO: Remove once a new version of ao-concurrent is released
 public class I18nThreadLocalCallable<T> extends ThreadLocalsCallable<T> {
 
+  @SuppressWarnings("removal")
   public I18nThreadLocalCallable(Callable<T> task) {
     super(task, I18nThreadLocalRunnable.i18nThreadLocals);
   }

@@ -1,6 +1,6 @@
 /*
  * ao-hodgepodge - Reusable Java library of general tools with minimal external dependencies.
- * Copyright (C) 2013, 2015, 2016, 2017, 2019, 2020, 2021, 2022, 2024  AO Industries, Inc.
+ * Copyright (C) 2013, 2015, 2016, 2017, 2019, 2020, 2021, 2022, 2024, 2026  AO Industries, Inc.
  *     support@aoindustries.com
  *     7262 Bull Pen Cir
  *     Mobile, AL 36695
@@ -24,6 +24,8 @@
 package com.aoapps.hodgepodge.i18n;
 
 import com.aoapps.lang.LocalizedIllegalStateException;
+import com.aoapps.lang.concurrent.TaskWrappers;
+import com.aoapps.lang.concurrent.ThreadLocalTaskWrapper;
 import com.aoapps.lang.i18n.Resources;
 import java.util.IdentityHashMap;
 import java.util.Locale;
@@ -36,7 +38,7 @@ import java.util.ResourceBundle;
  * translation interfaces to better integrate with the underlying resource bundles.
  *
  * <p>Under concurrent programming, one context can
- * {@linkplain I18nThreadLocalRunnable end up being accessed concurrently by multiple threads},
+ * {@linkplain ThreadLocalTaskWrapper end up being accessed concurrently by multiple threads},
  * thus BundleLookupThreadContext is a thread-safe implementation.</p>
  *
  * <p>Bundle lookups are not guaranteed to be recorded, such as when in-context translation
@@ -47,7 +49,7 @@ public final class BundleLookupThreadContext {
   private static final Resources RESOURCES = Resources.getResources(ResourceBundle::getBundle, BundleLookupThreadContext.class);
 
   /**
-   * @see  I18nThreadLocalRunnable
+   * TODO: Make private once {@link I18nThreadLocalRunnable} is removed.
    */
   static final ThreadLocal<BundleLookupThreadContext> threadContext = new ThreadLocal<>();
 
@@ -179,5 +181,9 @@ public final class BundleLookupThreadContext {
     synchronized (lookupResults) {
       return lookupResults.get(result);
     }
+  }
+
+  static {
+    TaskWrappers.register(new ThreadLocalTaskWrapper(threadContext));
   }
 }
