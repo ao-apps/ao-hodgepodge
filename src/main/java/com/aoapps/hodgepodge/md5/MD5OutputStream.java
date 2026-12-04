@@ -63,6 +63,7 @@ package com.aoapps.hodgepodge.md5;
 import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.security.MessageDigest;
 
 /**
  * MD5OutputStream is a subclass of FilterOutputStream adding MD5
